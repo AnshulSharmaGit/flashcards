@@ -67,6 +67,16 @@ h1 {
   background-color: #535bf2;
 }
 
+.button-secondary {
+  background-color: #555; /* A neutral dark gray */
+  color: white;
+  width: 120px; /* Fixed width for uniformity */
+}
+
+.button-secondary:hover {
+  background-color: #777;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -82,6 +92,14 @@ h1 {
 
 .card {
   padding: 2em;
+}
+
+.flashcard-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  margin-bottom: 20px;
 }
 
 .read-the-docs {
