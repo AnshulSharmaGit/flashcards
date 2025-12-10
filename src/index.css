@@ -102,6 +102,18 @@ h1 {
   margin-bottom: 20px;
 }
 
+.navigation-buttons-container {
+  margin-top: 20px;
+}
+
+.navigation-buttons-container button {
+  margin-left: 10px;
+}
+
+.navigation-buttons-container button:first-child {
+  margin-left: 0;
+}
+
 .read-the-docs {
   color: #888;
 }

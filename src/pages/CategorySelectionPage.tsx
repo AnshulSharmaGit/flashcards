@@ -1,40 +1,57 @@
 import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { CATEGORIES, ROUTES, type Category, type Mode } from '../utils/constants';
+import { formatCategoryName } from '../utils/navigation';
+import NavigationButtons from '../components/NavigationButtons';
 
 interface CategorySelectionPageProps {
-  onSelectCategory: (category: "animals" | "food" | "verbs", mode: "study" | "quiz") => void;
+  /** Callback when a category is selected */
+  onSelectCategory: (category: Category, mode: Mode) => void;
 }
 
+/**
+ * CategorySelectionPage component - Allows user to select a category for study or quiz
+ * Displays available categories and navigation options
+ */
 const CategorySelectionPage: React.FC<CategorySelectionPageProps> = ({ onSelectCategory }) => {
   const navigate = useNavigate();
-  const { mode } = useParams<{ mode: "study" | "quiz" }>();
+  const { mode } = useParams<{ mode: Mode }>();
 
-  const categories: ("animals" | "food" | "verbs")[] = ["animals", "food", "verbs"];
-
-  const handleCategoryClick = (category: "animals" | "food" | "verbs") => {
-    if (mode) {
-      const targetPath = `/study/${category}`;
+  /**
+   * Handle category selection and navigate to study/quiz page
+   */
+  const handleCategoryClick = (category: Category) => {
+    if (mode && (mode === 'study' || mode === 'quiz')) {
       onSelectCategory(category, mode);
-      navigate(targetPath);
+      navigate(ROUTES.STUDY(category));
     }
   };
+
+  // Validate mode parameter
+  if (!mode || (mode !== 'study' && mode !== 'quiz')) {
+    return (
+      <div>
+        <h1>Invalid mode</h1>
+        <button onClick={() => navigate(ROUTES.HOME)} className="button-secondary">
+          Go Home
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div>
       <h1>Select a Category to {mode === "study" ? "Study" : "Quiz"}</h1>
       <nav className="home-nav">
-        {categories.map((category) => (
+        {CATEGORIES.map((category) => (
           <div key={category} className="nav-item">
             <button onClick={() => handleCategoryClick(category)}>
-              {category.charAt(0).toUpperCase() + category.slice(1)}
+              {formatCategoryName(category)}
             </button>
           </div>
         ))}
         <div className="nav-item">
-          <button onClick={() => { console.log('Back button clicked'); navigate(-1); }} className="button-secondary">Back</button>
-        </div>
-        <div className="nav-item">
-          <button onClick={() => navigate('/')} className="button-secondary">Go Home</button>
+          <NavigationButtons />
         </div>
       </nav>
     </div>

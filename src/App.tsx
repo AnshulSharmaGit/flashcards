@@ -4,10 +4,18 @@ import HomePage from './pages/HomePage';
 import CategorySelectionPage from './pages/CategorySelectionPage';
 import StudyPage from './pages/StudyPage';
 import RedoPage from './pages/RedoPage';
+import { type Category, type Mode } from './utils/constants';
 
+/**
+ * Main App component - Sets up routing for the application
+ * Handles navigation between different pages (Home, Category Selection, Study, Redo)
+ */
 function App() {
-  const handleSelectCategory = (category: "animals" | "food" | "verbs", mode: "study" | "quiz") => {
-    console.log(`Selected category: ${category}, Mode: ${mode}`);
+  /**
+   * Handle category selection (currently just a placeholder for future functionality)
+   */
+  const handleSelectCategory = (category: Category, mode: Mode) => {
+    // TODO: Implement category selection logic if needed
   };
 
   return (
